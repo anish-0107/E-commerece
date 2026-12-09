@@ -30,6 +30,8 @@ app.use('/productImages', express.static(path.join(__dirname, 'productImages')))
 
         //all routes of api
         app.use("/auth", Authroutes)
+//all routes of api
+app.use("/auth", Authroutes)
 
         // all product types and categories , taxonomay
         app.use("/taxo", taxonamyRoutes)
@@ -73,7 +75,9 @@ AppDatasorce.initialize()
         redisclient.on('error', (err) => console.log('Redis Client Error', err));
         redisclient.on('connect', () => {console.log('Redis client connected');});
         redisclient.on('end', () => {console.log('Redis client disconnected');});
-
+        console.log("DB");
+        // use all authorisatoin routes
+        
         app.listen(3005, () => {
             console.log("server is running on http://localhost:3005");
         })

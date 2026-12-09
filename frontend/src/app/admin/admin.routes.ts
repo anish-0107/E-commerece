@@ -10,8 +10,8 @@ export const Admin_Routes :Routes=[
         loadComponent:()=> import('./manage-products/manage-products') .then(m=>m.ManageProducts)
     },
     {
-            path:'dashboard',
-            loadComponent :()=> import('./dashboard/dashboard') .then (m=>m.Dashboard)
+        path:'dashboard',
+        loadComponent :()=> import('./dashboard/dashboard') .then (m=>m.Dashboard)
     },
     {
         path:'user',
@@ -20,5 +20,6 @@ export const Admin_Routes :Routes=[
     {
         path:'orders',
         loadComponent:() => import('./ordersManagement/orders') .then(m=>m.Orders)
+
     }
 ]

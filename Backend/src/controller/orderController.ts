@@ -89,6 +89,7 @@ export const placeOrder = async (req: AuthRequest, res: Response) => {
                 totalAmount: calculatedTotal,
                 createdAt: () => "CURRENT_TIMESTAMP"
             })
+
             .where("Orderid = :id", { id: orderId })
             .execute();
 

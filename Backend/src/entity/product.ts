@@ -35,4 +35,5 @@ export class Product{
     nullable: false,
   })
   seller: User;
+
 }

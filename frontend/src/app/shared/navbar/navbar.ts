@@ -1,6 +1,7 @@
 import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { Router, RouterLink } from "@angular/router";
 import { AuthService } from '../../Auth/auth-service';
+import { AsyncPipe } from '@angular/common';
 
 @Component({
   selector: 'app-navbar',

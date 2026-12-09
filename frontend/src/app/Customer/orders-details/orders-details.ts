@@ -7,6 +7,7 @@ import { DatePipe, UpperCasePipe } from '@angular/common';
 @Component({
   selector: 'app-orders-details',
   imports: [UpperCasePipe, DatePipe],
+
   templateUrl: './orders-details.html',
   styleUrl: './orders-details.css',
 })

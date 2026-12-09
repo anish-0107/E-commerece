@@ -3,6 +3,7 @@ import { AuthGuard } from './core/guard/Authguard/authguard-guard';
 import { AdminGuard } from './core/guard/admin-Guard/admin-guard';
 import { SellerGuard } from './core/guard/seller-guard/seller-guard';
 
+
 export const routes: Routes = [
     {
         path: 'auth',
@@ -11,6 +12,7 @@ export const routes: Routes = [
     { 
         path:'admin',
         canActivate:[AuthGuard, AdminGuard,SellerGuard],
+
         loadChildren: ()=> import('./admin/admin.routes').then(m=>m.Admin_Routes)
     },
     {

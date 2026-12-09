@@ -21,6 +21,7 @@ const MyPreset = definePreset(Aura, {
   }
 });
 
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
@@ -33,7 +34,6 @@ export const appConfig: ApplicationConfig = {
         preset: MyPreset
       }
     })
-
   ]
 };
 

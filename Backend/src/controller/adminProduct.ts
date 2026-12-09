@@ -24,7 +24,7 @@ export const addProduct = catchAsync(async (req: Request, res: Response) => {
         seller:SellerId,
         imagePath
     })
-
+    
     await prodRepo.save(data)
 
     res.status(201).json({

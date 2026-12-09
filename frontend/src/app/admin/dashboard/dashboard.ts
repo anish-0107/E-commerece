@@ -2,10 +2,12 @@ import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { Adminservice } from '../adminservice';
 import Chart from 'chart.js/auto';
 import { FormsModule } from '@angular/forms';
+import { DatePipe, UpperCasePipe } from '@angular/common';
+import { Order } from '../../models/cart-order';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [FormsModule],
+  imports: [FormsModule, DatePipe, UpperCasePipe],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
@@ -16,6 +18,7 @@ export class Dashboard implements OnInit {
 
   ngOnInit() {
     this.getAllSales()
+    this.allorders()
     this.createSalesChart();
 
   }
@@ -25,6 +28,16 @@ export class Dashboard implements OnInit {
   targetSales: number = 100000;
   totalsales: number = 0;
   totalorders: number = 0;
+  orders: Order[] = [];
+
+  allorders() {
+    this.admserv.getAllOrders().subscribe({
+      next: (data: any) => {
+        this.orders = data.data;
+        this.cdr.detectChanges();
+      }
+    });
+  }
 
   getAllSales() {
     this.admserv.getAllsalesData().subscribe({

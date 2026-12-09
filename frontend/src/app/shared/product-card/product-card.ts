@@ -25,7 +25,6 @@ export class ProductCard implements OnInit {
   });
 }
 
-
   @Input() products!: product[]
   @Input() currentUserData: any = null;
 
@@ -47,6 +46,4 @@ export class ProductCard implements OnInit {
       this.currentUserData = data
     })
   }
-
-
 }

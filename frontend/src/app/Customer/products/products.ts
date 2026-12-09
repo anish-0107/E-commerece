@@ -1,6 +1,7 @@
 import { AfterViewInit, ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { Adminservice } from '../../admin/adminservice';
 import { ToastModule } from 'primeng/toast';
+import { Product } from '../../models/taxonomy-model';
 import { ProductCard } from "../../shared/product-card/product-card";
 import { product } from '../../models/product-model';
 import { Sidebar } from "../../shared/sidebar/sidebar";
@@ -13,6 +14,7 @@ import { MessageService } from 'primeng/api';
 @Component({
   selector: 'app-products',
   imports: [ProductCard, Sidebar, ReactiveFormsModule,ToastModule],
+
   templateUrl: './products.html',
   styleUrl: './products.css',
 })
@@ -67,7 +69,6 @@ export class Products implements OnInit {
   });
 }
 
-
   getAllproducts() {
 
     const filters = {
@@ -112,6 +113,7 @@ export class Products implements OnInit {
       }
     })
     this.showSuccess();
+
   }
 
 

@@ -132,6 +132,7 @@ export class Cart implements OnInit {
         console.log(this.isShownForm,"this is value");
         this.closepopup()
         console.log(data,this.isShownForm,"this is value");
+
       }
     })
   }

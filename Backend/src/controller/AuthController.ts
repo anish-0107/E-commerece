@@ -24,6 +24,7 @@ export const register = catchAsync(async (req: Request, res: Response) => {
         name,
         email,
         role,
+
         passowrd: hashpass
     })
 
@@ -91,8 +92,8 @@ export const login = catchAsync(async (req: Request, res: Response) => {
     })
 
     const report = getSessionsForUser(1);
-
     console.log((report));
+
 
     res.json({
         message: "login sucessfully",

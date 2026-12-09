@@ -12,6 +12,7 @@ prodRoutes.patch("/update/:id",authorise(["admin", "seller"]),updateProduct)
 prodRoutes.delete("/delete/:id", authorise(['admin', 'seller']),deleteProd)
 
 
+
 // routes for guest and user only
 prodRoutes.get("/types",getTaxonomy)
 prodRoutes.get("/allproducts", getAllproducts)

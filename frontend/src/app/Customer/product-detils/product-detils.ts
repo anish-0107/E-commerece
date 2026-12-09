@@ -1,12 +1,14 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { UserService } from '../user-service';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+
 import { Product } from '../../models/taxonomy-model';
 import { product } from '../../models/product-model';
 
 @Component({
   selector: 'app-product-detils',
   imports: [RouterLink],
+
   templateUrl: './product-detils.html',
   styleUrl: './product-detils.css',
 })
@@ -92,4 +94,5 @@ triggerMessage(msg: string, type: 'success' | 'error' = 'success') {
 cancel(){
   this.prodDetails
 }
+
 }

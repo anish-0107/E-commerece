@@ -14,6 +14,7 @@
       <a routerLink="/admin/products" routerLinkActive="active">Products</a>
       <a routerLink="/admin/addtype" routerLinkActive="active">Categories</a>
       <a routerLink="/admin/orders" routerLinkActive="active">Orders</a>
+
       <a routerLink="/admin/user" routerLinkActive="active">Users</a>
       <button class="admin-logout-btn" (click)="logout()">Logout</button>
     </div>
@@ -34,7 +35,7 @@
       <a routerLink="/auth/profile">profile</a>
     </div>
     }
-     @else {
+      @else {
     <div class="nav-actions">
       <div class="nav-links">
         <a routerLink="/user/main">Products</a>

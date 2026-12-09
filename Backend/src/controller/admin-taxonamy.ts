@@ -1,6 +1,5 @@
 import { Request, Response } from "express";
 import { catchAsync } from "../utils/catchAsync";
-import { AppError } from "../utils/global-Error";
 import { AppDatasorce } from "../data-source";
 import { ProductType } from "../entity/product-type";
 import { Category } from "../entity/Category";
@@ -12,9 +11,9 @@ const typerepo = AppDatasorce.getRepository(ProductType)
 const cateRepo = AppDatasorce.getRepository(Category)
 const subCateRepo = AppDatasorce.getRepository(SubCategory)
 
-export const addType = catchAsync(async (req: Request, res: Response) => {
-    const { type } = req.body
 
+export const addType = catchAsync(async (req: Request, res: Response) => {
+    const {type} = req.body
     const finalName = typeof type === 'object' ? type.type : type;
 
     if (!type) {
@@ -35,12 +34,12 @@ export const addType = catchAsync(async (req: Request, res: Response) => {
 })
 
 
-export const addCategory = catchAsync(async (req: Request, res: Response) => {
+export const addCategory = catchAsync(async(req:Request,res:Response)=>{
     const caterepo = AppDatasorce.getRepository(Category)
 
-    const { category, typeId } = req.body
+    const {category,typeId} =req.body
 
-    if (!category) {
+    if(!category){
         throw res.json("enter the category")
     }
 
@@ -57,39 +56,39 @@ export const addCategory = catchAsync(async (req: Request, res: Response) => {
     })
 })
 
-export const addSubcategory = catchAsync(async (req: Request, res: Response) => {
+export const addSubcategory = catchAsync(async(req:Request,res:Response)=>{
 
-    const subcateRepo = AppDatasorce.getRepository(SubCategory)
-    const { name, categoryId } = req.body
+    const subcateRepo  = AppDatasorce.getRepository(SubCategory)
+    const {name,categoryId} = req.body
 
     const data = subcateRepo.create({
         name,
-        category: { id: categoryId }
+        category:{id:categoryId}
     })
 
     await subcateRepo.save(data)
 
     res.status(201).json({
-        status: "success",
+        status:"success",
         data
     })
 
 })
 
-export const removeType = catchAsync(async (req: Request, res: Response) => {
+export const removeType = catchAsync(async(req:Request,res:Response)=>{
 
     const id = Number(req.params.id)
     console.log(id);
+    
 
+    const getType = await typerepo.findOne({where:{id:id}, relations:['categories']})
 
-    const getType = await typerepo.findOne({ where: { id: id }, relations: ['categories'] })
-
-    if (!getType) {
-        res.json({ message: "no type found with this id" })
+    if(!getType){
+        res.json({message:"no type found with this id"})
     }
 
-    if (getType.categories && getType.categories.length > 1) {
-        res.json({ message: 'categories with this tye exits , first deltem them' })
+    if(getType.categories && getType.categories.length > 1){
+        res.json({message:'categories with this tye exits , first deltem them'})
     }
 
     await typerepo.remove(getType)
@@ -127,3 +126,4 @@ export const getAllSales = catchAsync(async (req: Request, res: Response) => {
 
     res.json({ result })
 })
+

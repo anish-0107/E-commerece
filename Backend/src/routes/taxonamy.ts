@@ -13,5 +13,6 @@ taxonamyRoutes.get('/allCategories',authorise(['admin', 'seller']), getAllCatego
 taxonamyRoutes.get('/allSubCate',authorise(['admin', 'seller']), getAllSubCate)
 
 
+
 export default taxonamyRoutes;
 

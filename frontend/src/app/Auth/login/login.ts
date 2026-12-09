@@ -52,6 +52,7 @@ export class Login {
           else if(data.role === "seller") {
             this.router.navigate(['/seller/'])
           }
+
         },
 
         error: (err) => {

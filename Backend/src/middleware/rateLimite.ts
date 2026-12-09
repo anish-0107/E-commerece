@@ -11,4 +11,5 @@ export const globalLimiter = rateLimit({
         status: 429,
         error: "Too many requests, please try again later."
     }
+
 });
