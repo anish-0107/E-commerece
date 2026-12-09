@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.*
+!.env.example
+dist/
+build/
+coverage/
+Backend/database.db
+Backend/database.db-shm
+Backend/database.db-wal
