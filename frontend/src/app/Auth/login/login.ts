@@ -39,7 +39,6 @@ export class Login {
 
 
   login() {
-
     if (this.loginForm.valid) {
       this.authserv.login(this.loginForm.value).subscribe({
         next: (data) => {
@@ -50,6 +49,10 @@ export class Login {
           else if(data.role === "user") {
             this.router.navigate(['/user/main'])
           }
+          else if(data.role === "seller") {
+            this.router.navigate(['/seller/'])
+          }
+
         },
 
         error: (err) => {

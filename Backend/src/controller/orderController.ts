@@ -85,7 +85,11 @@ export const placeOrder = async (req: AuthRequest, res: Response) => {
         await queryRunner.manager
             .createQueryBuilder()
             .update(Order)
-            .set({ totalAmount: calculatedTotal })
+            .set({
+                totalAmount: calculatedTotal,
+                createdAt: () => "CURRENT_TIMESTAMP"
+            })
+
             .where("Orderid = :id", { id: orderId })
             .execute();
 

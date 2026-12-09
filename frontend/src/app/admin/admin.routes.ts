@@ -16,5 +16,10 @@ export const Admin_Routes :Routes=[
     {
         path:'user',
         loadComponent:() => import('./user-mangemnet/user-mangemnet') .then(m=>m.UserMangemnet)
+    },
+    {
+        path:'orders',
+        loadComponent:() => import('./ordersManagement/orders') .then(m=>m.Orders)
+
     }
 ]

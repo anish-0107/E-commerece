@@ -8,19 +8,21 @@ export class Order {
     @PrimaryGeneratedColumn()
     Orderid: number
 
-    @Column("decimal",{precision:10, scale:2})
-    totalAmount:number
+    @Column("decimal", { precision: 10, scale: 2 })
+    totalAmount: number
 
     @CreateDateColumn()
-    orderDate:Date
+    orderDate: Date
 
     @Column()
-    paymentMethod:string
+    paymentMethod: string
 
-    @ManyToOne(()=> User, (user)=>user.order)
-    user:User
+    @ManyToOne(() => User, (user) => user.order)
+    user: User
 
-    @OneToMany(()=>OrderItem, (items)=>items.order)
-    items:OrderItem[]
+    @OneToMany(() => OrderItem, (items) => items.order)
+    items: OrderItem[]
 
+    @CreateDateColumn({default: () => 'CURRENT_TIMESTAMP'})
+    createdAt: Date;
 }

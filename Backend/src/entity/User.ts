@@ -1,6 +1,8 @@
 import { BeforeInsert, BeforeUpdate, Column, Entity, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { Order } from "./Order";
 import { CartItem } from "./CartItem";
+import { Product } from "./product";
+
 
 @Entity()
 export class User{
@@ -33,6 +35,9 @@ export class User{
 
     @Column({nullable:true})
     codeExpiresOn:Date
+
+    @OneToMany(() => Product, (product) => product.seller)
+    products: Product[];
 
     @BeforeInsert()
     @BeforeUpdate()

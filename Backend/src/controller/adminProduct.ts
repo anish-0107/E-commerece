@@ -10,7 +10,7 @@ const prodRepo = AppDatasorce.getRepository(Product)
 const cateRepo = AppDatasorce.getRepository(Category)
 
 export const addProduct = catchAsync(async (req: Request, res: Response) => {
-    const { name, description, price, Stockquantity, subcategoryId } = req.body
+    const { name, description, price, Stockquantity, subcategoryId, SellerId } = req.body
 
     const subCategory = await cateRepo.findOne({where:{id:subcategoryId}})
     const imagePath = req.file ? `/productImages/${req.file.filename}` : null
@@ -21,9 +21,10 @@ export const addProduct = catchAsync(async (req: Request, res: Response) => {
         price: parseFloat(price),
         Stockquantity: parseInt(Stockquantity),
         category: subCategory,
+        seller:SellerId,
         imagePath
     })
-
+    
     await prodRepo.save(data)
 
     res.status(201).json({

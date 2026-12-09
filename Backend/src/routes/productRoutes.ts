@@ -7,9 +7,10 @@ import { getAllproducts, getSingleProdDetails, getTaxonomy, searchProducts } fro
 const prodRoutes = Router()
 
 // routes fpor admin only
-prodRoutes.post("/add",authorise(['admin']),upload.single('imagePath'),addProduct)
-prodRoutes.patch("/update/:id",authorise(["admin"]),updateProduct)
-prodRoutes.delete("/delete/:id", authorise(['admin']),deleteProd)
+prodRoutes.post("/add",authorise(['admin', 'seller']),upload.single('imagePath'),addProduct)
+prodRoutes.patch("/update/:id",authorise(["admin", "seller"]),updateProduct)
+prodRoutes.delete("/delete/:id", authorise(['admin', 'seller']),deleteProd)
+
 
 
 // routes for guest and user only

@@ -1,19 +1,19 @@
 import { Request, Response } from "express";
 import { catchAsync } from "../utils/catchAsync";
-import { AppError } from "../utils/global-Error";
 import { AppDatasorce } from "../data-source";
 import { ProductType } from "../entity/product-type";
 import { Category } from "../entity/Category";
 import { SubCategory } from "../entity/Sub-CAtegory";
+import { Order } from "../entity/Order";
 import { Product } from "../entity/product";
 
 const typerepo = AppDatasorce.getRepository(ProductType)
-const cateRepo= AppDatasorce.getRepository(Category)
+const cateRepo = AppDatasorce.getRepository(Category)
 const subCateRepo = AppDatasorce.getRepository(SubCategory)
+
 
 export const addType = catchAsync(async (req: Request, res: Response) => {
     const {type} = req.body
-
     const finalName = typeof type === 'object' ? type.type : type;
 
     if (!type) {
@@ -44,13 +44,13 @@ export const addCategory = catchAsync(async(req:Request,res:Response)=>{
     }
 
     const data = caterepo.create({
-        name:category,
-        type:{id:typeId}
+        name: category,
+        type: { id: typeId }
     })
 
     await caterepo.save(data)
 
-     res.status(201).json({
+    res.status(201).json({
         status: "success",
         data
     })
@@ -68,8 +68,8 @@ export const addSubcategory = catchAsync(async(req:Request,res:Response)=>{
 
     await subcateRepo.save(data)
 
-     res.status(201).json({
-        status: "success",
+    res.status(201).json({
+        status:"success",
         data
     })
 
@@ -93,24 +93,37 @@ export const removeType = catchAsync(async(req:Request,res:Response)=>{
 
     await typerepo.remove(getType)
     res.json({
-        message:'type deleted successfully'
+        message: 'type deleted successfully'
     })
 })
 
-export const getAllType = catchAsync(async(req:Request, res:Response)=>{
+export const getAllType = catchAsync(async (req: Request, res: Response) => {
     const alltypes = await typerepo.find()
 
-    res.json({alltypes})
+    res.json({ alltypes })
 })
 
-export const getAllCategories = catchAsync(async(req:Request, res:Response)=>{
+export const getAllCategories = catchAsync(async (req: Request, res: Response) => {
     const alltypes = await cateRepo.find()
 
-    res.json({alltypes})
+    res.json({ alltypes })
 })
 
-export const getAllSubCate = catchAsync(async(req:Request, res:Response)=>{
+export const getAllSubCate = catchAsync(async (req: Request, res: Response) => {
     const alltypes = await subCateRepo.find()
 
-    res.json({alltypes})
+    res.json({ alltypes })
 })
+
+export const getAllSales = catchAsync(async (req: Request, res: Response) => {
+    const order = AppDatasorce.getRepository(Order)
+
+    const result = await order
+        .createQueryBuilder("order")
+        .select("SUM(order.totalAmount)", "totalsales")
+        .addSelect("COUNT(*)", "totalorders")
+        .getRawOne();
+
+    res.json({ result })
+})
+

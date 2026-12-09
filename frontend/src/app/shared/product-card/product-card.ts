@@ -2,6 +2,7 @@ import { Component, EventEmitter, inject, Input, OnInit, Output } from '@angular
 import { product } from '../../models/product-model';
 import { AuthService } from '../../Auth/auth-service';
 import { RouterLink } from "@angular/router";
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-product-card',
@@ -13,6 +14,16 @@ export class ProductCard implements OnInit {
   ngOnInit(): void {
     this.isLoggedIn()
   }
+   private messageService = inject(MessageService)
+
+
+  showSuccess() {
+  this.messageService.add({
+    severity: 'success',
+    summary: 'Success',
+    detail: 'Product added successfully'
+  });
+}
 
   @Input() products!: product[]
   @Input() currentUserData: any = null;

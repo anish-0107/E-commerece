@@ -129,8 +129,10 @@ export class Cart implements OnInit {
   placeOrder() {
     this.userServ.placeOrder(this.placeOrderForm.value).subscribe({
       next: (data) => {
+        console.log(this.isShownForm,"this is value");
         this.closepopup()
-        console.log(data);
+        console.log(data,this.isShownForm,"this is value");
+
       }
     })
   }
@@ -141,6 +143,7 @@ export class Cart implements OnInit {
 
   closepopup() {
     this.isShownForm = false
+    this.cdr.detectChanges()
   }
 
   confirmOrderPopUp() {

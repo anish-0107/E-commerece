@@ -35,6 +35,19 @@
           [class.error]="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
       </div>
 
+      <div class="form-group">
+        <label for="role">Role</label>
+         <select id="role"
+         formControlName="role"
+      [class.error]="registerForm.get('role')?.invalid && registerForm.get('role')?.touched"
+  >
+    <option value="" disabled>Select a role</option>
+    <option value="User">User</option>
+    <option value="seller">seller</option>
+  </select>
+      </div>
+
+
       <button 
         type="submit" 
         class="btn-primary" 

@@ -2,11 +2,12 @@ import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { UserService } from '../user-service';
 import { ActivatedRoute } from '@angular/router';
 import { Order } from '../../models/cart-order';
-import { AsyncPipe, DatePipe, UpperCasePipe } from '@angular/common';
+import { DatePipe, UpperCasePipe } from '@angular/common';
 
 @Component({
   selector: 'app-orders-details',
-  imports: [UpperCasePipe, DatePipe, AsyncPipe],
+  imports: [UpperCasePipe, DatePipe],
+
   templateUrl: './orders-details.html',
   styleUrl: './orders-details.css',
 })

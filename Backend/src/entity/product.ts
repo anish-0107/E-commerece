@@ -1,6 +1,7 @@
 import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 import { SubCategory } from "./Sub-CAtegory";
 import { CartItem } from "./CartItem";
+import { User } from "./User";
 
 @Entity()
 
@@ -29,4 +30,10 @@ export class Product{
 
     @OneToMany(()=>CartItem, (cart)=>cart.product)
     cart:CartItem
+
+    @ManyToOne(() => User, (user) => user.products, {
+    nullable: false,
+  })
+  seller: User;
+
 }

@@ -34,7 +34,6 @@ export class AuthService {
   private checkSession(){
     this.http.get<{user: User}>(`${this.apiurl}/me`).pipe(
       tap(response => {
-        // console.log("success",response);
         this.currentUserSubject.next(response.user);
         // console.log(this.currentUserSubject.value);
       }),
@@ -73,6 +72,7 @@ export class AuthService {
           isLoggedIn: true, 
           role: user.role as 'user' | 'admin' 
         });
+          this.currentUserSubject.next(user);
       })
     )
   }
