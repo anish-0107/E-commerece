@@ -17,7 +17,7 @@ export class UserService {
   }
 
   upadateQuantity(cartItemId: number,change:number){
-    return this.http.post(`${this.apiUrl}/cart/update`,{cartItemId,change})
+    return this.http.post<{ id: number; quantity: number }>(`${this.apiUrl}/cart/update`,{cartItemId,change})
   }
 
   removeItem(id:number){

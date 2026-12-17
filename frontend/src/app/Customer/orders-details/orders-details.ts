@@ -37,4 +37,8 @@ export class OrdersDetails implements OnInit {
       }
     })
   }
+
+  goBack(){
+    window.history.back();
+  }
 }

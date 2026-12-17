@@ -100,7 +100,7 @@ export class Profile implements OnInit {
     this.authserv.logout().subscribe({
       next:(data)=>{
         console.log(data);
-        window.location.reload
+        this.router.navigate(['/auth/login'])
       }
     })
   }

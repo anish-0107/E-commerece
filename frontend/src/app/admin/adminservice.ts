@@ -32,6 +32,10 @@ export class Adminservice {
     return this.http.get(`${this.apiurl}/taxo/allCategories`)
   }
 
+  getAllseller(){
+    return this.http.get(`${this.apiurl}/prod/allseller`)
+  }
+
   getAllSubCate() {
     return this.http.get(`${this.apiurl}/taxo/allSubCate`)
   }
@@ -41,6 +45,10 @@ export class Adminservice {
   }
    removeType(id: number) {
     return this.http.delete(`${this.apiurl}/taxo/delete/${id}`)
+  }
+
+  getOutofStockItems(){
+    return this.http.get(`${this.apiurl}/prod/outofstock`)
   }
 
   addProduct(data: FormData) {
