@@ -90,7 +90,7 @@ export const searchProducts = catchAsync(
           });
         }
 
-        qb.andWhere("product.Stockquantity > 0");
+        qb.andWhere("product.Stockquantity >= 0");
 
         qb.skip(skip).take(limit);
 
@@ -110,6 +110,15 @@ export const searchProducts = catchAsync(
     res.json(result);
   }
 );
+
+export const getOutOfstockProudtct = catchAsync(async(req:Request, res:Response)=>{
+    
+    const outOfStockProducts = await prodrepo.find({
+        where: { Stockquantity: 0 },
+        relations: ["category", "category.category", "category.category.type"]
+    });
+    res.json(outOfStockProducts);
+})
 
 export const getSingleProdDetails = catchAsync(async (req: Request, res: Response) => {
 

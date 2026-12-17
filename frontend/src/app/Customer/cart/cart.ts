@@ -3,6 +3,7 @@ import { UserService } from '../user-service';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from "@angular/router";
 import { debounceTime, Subject } from 'rxjs';
+import { SharedService } from '../../shared/shared-service';
 
 @Component({
   selector: 'app-cart',
@@ -50,11 +51,13 @@ export class Cart implements OnInit {
   private userServ = inject(UserService)
   private cdr = inject(ChangeDetectorRef)
   private fb = inject(FormBuilder)
+  private sharedService = inject(SharedService)
   public total: number = 0
 
   placeOrderForm!: FormGroup
   isShownForm: boolean = false
   confirmOrderpop: boolean = false
+
 
 
   getCart() {
@@ -84,8 +87,8 @@ export class Cart implements OnInit {
     this.userServ.upadateQuantity(cartItemId, change).subscribe({
       next: (res) => {
         // Synchronize with server's exact value (optional but recommended)
-        item.quantity = res; 
-        console.log("Quantity synced successfully");
+        item.quantity = Number(res.quantity);
+        this.cartTotal();
       },
       error: (err) => {
         console.error("Failed to update quantity, reverting...", err);
@@ -101,6 +104,8 @@ export class Cart implements OnInit {
     this.userServ.removeItem(id).subscribe({
       next: (data) => {
         console.log(data);
+        this.cdr.detectChanges();
+        window.location.reload()
       }
     })
   }
@@ -132,7 +137,13 @@ export class Cart implements OnInit {
         console.log(this.isShownForm,"this is value");
         this.closepopup()
         console.log(data,this.isShownForm,"this is value");
-
+      },
+      error: (err) => {
+        this.closepopup();
+        const message = typeof err.error === 'string'
+          ? err.error
+          : err.error?.error || err.error?.message || 'Unable to place your order.';
+        this.sharedService.showError(message);
       }
     })
   }

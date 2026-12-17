@@ -23,8 +23,7 @@ export const register = catchAsync(async (req: Request, res: Response) => {
     const userData = await userRepo.create({
         name,
         email,
-        role,
-
+        role:role,
         passowrd: hashpass
     })
 

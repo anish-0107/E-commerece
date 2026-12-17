@@ -11,8 +11,7 @@ export const routes: Routes = [
     },
     { 
         path:'admin',
-        canActivate:[AuthGuard, AdminGuard,SellerGuard],
-
+        canActivate:[AuthGuard, AdminGuard],
         loadChildren: ()=> import('./admin/admin.routes').then(m=>m.Admin_Routes)
     },
     {

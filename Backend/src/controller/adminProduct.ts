@@ -5,23 +5,28 @@ import { Product } from "../entity/product"
 import { AppError } from "../utils/global-Error"
 import path from "path"
 import fs from "fs"
-import { Category } from "../entity/Category"
+import { SubCategory } from "../entity/Sub-CAtegory"
+import { AuthRequest } from "../types/auth.types"
+import { User } from "../entity/User"
 const prodRepo = AppDatasorce.getRepository(Product)
-const cateRepo = AppDatasorce.getRepository(Category)
+const subCategoryRepo = AppDatasorce.getRepository(SubCategory)
 
-export const addProduct = catchAsync(async (req: Request, res: Response) => {
-    const { name, description, price, Stockquantity, subcategoryId, SellerId } = req.body
+export const addProduct = catchAsync(async (req: AuthRequest, res: Response) => {
+    const { name, description, price, Stockquantity, subcategoryId, sellerId } = req.body
 
-    const subCategory = await cateRepo.findOne({where:{id:subcategoryId}})
+    const subCategory = await subCategoryRepo.findOne({ where: { id: Number(subcategoryId) } })
+    if (!subCategory) {
+        throw new AppError("Subcategory not found", 404)
+    }
     const imagePath = req.file ? `/productImages/${req.file.filename}` : null
 
-    const data = await prodRepo.create({
+    const data = prodRepo.create({
         name,
         description,
         price: parseFloat(price),
         Stockquantity: parseInt(Stockquantity),
         category: subCategory,
-        seller:SellerId,
+        seller: sellerId,
         imagePath
     })
     
@@ -71,7 +76,7 @@ export const updateProduct = catchAsync(async (req: Request, res: Response) => {
     }
 
     if (req.body.categoryId) {
-        const categoryExists = await cateRepo.findOneBy({ id: req.body.categoryId });
+        const categoryExists = await subCategoryRepo.findOneBy({ id: req.body.categoryId });
         if (!categoryExists) {
             return res.json({ message: "The Category ID you provided does not exist." });
         }
@@ -85,6 +90,11 @@ export const updateProduct = catchAsync(async (req: Request, res: Response) => {
         prod.category = req.body.categoryId;
     }
 
+    //if user want to chage the seller then he can 
+    if(req.body.sellerId) {
+        prod.seller = req.body.sellerId;
+    }
+
     //if new image uploded delete the first one 
     if (req.file) {
         if (prod.imagePath) {
@@ -96,4 +106,9 @@ export const updateProduct = catchAsync(async (req: Request, res: Response) => {
     }
     await prodRepo.save(prod)
     res.json(prod)
+})
+
+export const getAllSeller = catchAsync(async (req: Request, res: Response) => {
+    const sellers = await AppDatasorce.getRepository(User).find({ where: { role: 'seller' } });
+    res.json(sellers);
 })
