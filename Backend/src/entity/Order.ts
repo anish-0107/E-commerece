@@ -17,7 +17,9 @@ export class Order {
     @Column()
     paymentMethod: string
 
-    @ManyToOne(() => User, (user) => user.order)
+    @ManyToOne(() => User, (user) => user.order, {
+        nullable: false,
+    })
     user: User
 
     @OneToMany(() => OrderItem, (items) => items.order)

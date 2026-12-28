@@ -25,11 +25,13 @@ export class Product{
     @Column({nullable:true})
     imagePath:string
 
-    @ManyToOne(()=>SubCategory, (sub)=>sub.product)
+    @ManyToOne(()=>SubCategory, (sub)=>sub.product, {
+        nullable: false,
+    })
     category:SubCategory
 
     @OneToMany(()=>CartItem, (cart)=>cart.product)
-    cart:CartItem
+    cart:CartItem[]
 
     @ManyToOne(() => User, (user) => user.products, {
     nullable: false,

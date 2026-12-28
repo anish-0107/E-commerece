@@ -11,10 +11,10 @@ export class CartItem{
     @Column({default:1})
     quantity:number
 
-    @ManyToOne(() => User, {onDelete:'CASCADE'})
+    @ManyToOne(() => User, {onDelete:'CASCADE', nullable:false})
     user:User
 
-    @ManyToOne(()=> Product,{onDelete:"CASCADE"} )
+    @ManyToOne(()=> Product,{onDelete:"CASCADE", nullable:false} )
     product:Product
 
     @UpdateDateColumn()
