@@ -115,13 +115,13 @@ export const placeOrder = async (req: AuthRequest, res: Response) => {
 export const getOrderHistory = catchAsync(async (req: AuthRequest, res: Response) => {
     const userId = req.user.id
 
-    const history = await orderRepo.find({ where: { user: { id: userId } }, relations: ['items'] })
+    const history = await orderRepo.find({ where: { user: { id: userId } }, relations: { items: true } })
     res.status(200).json(history)
 })
 
 export const Allorders = catchAsync(async (req: Request, res: Response) => {
 
-    const orders = await orderRepo.find({ relations: ['user'] })
+    const orders = await orderRepo.find({ relations: { user: true } })
 
     res.json({
         data: orders,
@@ -137,7 +137,7 @@ export const getOrderDeatils = catchAsync(async (req: AuthRequest, res: Response
 
 
 
-    const deatils = await orderRepo.findOne({ where: { Orderid: orderId }, relations: ['items'] })
+    const deatils = await orderRepo.findOne({ where: { Orderid: orderId }, relations: { items: true } })
 
     if (!deatils) {
         res.status(400).json("no order id Match")

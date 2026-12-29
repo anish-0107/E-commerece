@@ -81,7 +81,7 @@ export const removeType = catchAsync(async(req:Request,res:Response)=>{
     console.log(id);
     
 
-    const getType = await typerepo.findOne({where:{id:id}, relations:['categories']})
+    const getType = await typerepo.findOne({where:{id:id}, relations:{categories:true}})
 
     if(!getType){
         res.json({message:"no type found with this id"})

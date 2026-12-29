@@ -52,7 +52,7 @@ export const login = catchAsync(async (req: Request, res: Response) => {
 
     const user = await userRepo.findOne({
         where: { email },
-        select: ["id", "passowrd", "role", "isLocked"]
+        select: { id: true, passowrd: true, role: true, isLocked: true }
     })
 
     if (!user) {
@@ -211,7 +211,7 @@ export const getProfile = catchAsync(async (req: Request, res: Response) => {
 
     const user = await userRepo.findOne({
         where: { id: userId },
-        select: ["id", "name", "email", "role"]
+        select: { id: true, name: true, email: true, role: true }
     });
 
     if (!user) {
