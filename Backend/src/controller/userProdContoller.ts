@@ -16,7 +16,7 @@ export const getTaxonomy = catchAsync(async (req: Request, res: Response) => {
 
     try {
         const taxonomy = await typerepo.find({
-            relations: ['categories', 'categories.subCategory']
+            relations: { categories: { subCategory: true } }
         })
 
         res.json(taxonomy);
@@ -115,7 +115,7 @@ export const getOutOfstockProudtct = catchAsync(async(req:Request, res:Response)
     
     const outOfStockProducts = await prodrepo.find({
         where: { Stockquantity: 0 },
-        relations: ["category", "category.category", "category.category.type"]
+        relations: { category: { category: { type: true } } }
     });
     res.json(outOfStockProducts);
 })
@@ -134,7 +134,7 @@ export const getSingleProdDetails = catchAsync(async (req: Request, res: Respons
             async () => {
                 return await prodrepo.findOne({
                     where: { id },
-                    relations: ["category", "category.category", "category.category.type"]
+                    relations: { category: { category: { type: true } } }
                 });
             },
             300 //time to leave
@@ -157,7 +157,7 @@ export const getAllproducts = catchAsync(async(req:Request, res:Response)=>{
         const AllProd =  await getOrSetCache(
             "allProductsPage1",
              async () => {
-            return await prodrepo.find({relations:["category"]});
+            return await prodrepo.find({ relations: { category: true } });
         }, 300);
 
             res.json(AllProd)

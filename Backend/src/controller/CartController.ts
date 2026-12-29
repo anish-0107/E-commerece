@@ -17,7 +17,7 @@ export const getCart = catchAsync(async (req: AuthRequest, res: Response) => {
         where: {
             user: { id: userId },
         },
-        relations: ["product"]
+        relations: { product: true }
     })
 
     res.status(200).json(items)
@@ -125,7 +125,7 @@ export const getCartTotal = catchAsync(async (req: AuthRequest, res: Response) =
     // 1. Fetch all cart items for the user, including product details
     const cartItems = await cartRepo.find({
         where: { user: { id: userId } },
-        relations: ['product'] // This brings in the price from the Product table
+        relations: { product: true } // This brings in the price from the Product table
     });
 
     // 2. Calculate totals
