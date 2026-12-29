@@ -31,8 +31,8 @@
     "@angular/router": "^21.1.0",
     "@primeuix/themes": "^2.0.3",
     "chart.js": "^4.5.1",
+    "dotenv": "^18.0.10",
     "primeng": "^21.1.10",
-
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },
@@ -45,4 +45,3 @@
     "vitest": "^4.0.8"
   }
 }
-

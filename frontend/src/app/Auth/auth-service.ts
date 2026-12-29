@@ -1,8 +1,11 @@
+import dotenv from 'dotenv';
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { data, User, userState } from '../models/user-model';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { catchError, finalize, tap } from 'rxjs/operators';
+declare const process: { env: { backend_Url: string } };
+
 
 @Injectable({
   providedIn: 'root',
@@ -11,7 +14,7 @@ export class AuthService {
 
 
   private http = inject(HttpClient)
-  private apiurl = 'http://localhost:3005/auth'
+  private apiurl = `${process.env.backend_Url}/auth`
 
 
   private authState$ = new BehaviorSubject<userState>({

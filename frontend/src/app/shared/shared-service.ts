@@ -3,11 +3,13 @@ import { inject, Injectable } from '@angular/core';
 import { product } from '../models/product-model';
 import { BehaviorSubject, filter } from 'rxjs';
 
+declare const process: { env: { backend_Url: string } };
+
 @Injectable({
   providedIn: 'root',
 })
 export class SharedService {
-  private apiurl = "http://localhost:3005"
+  private apiurl = process.env.backend_Url
   private http = inject(HttpClient)
 
   private isShownSubject = new BehaviorSubject<any | null>(null);

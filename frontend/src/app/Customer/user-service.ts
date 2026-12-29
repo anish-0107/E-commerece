@@ -1,11 +1,13 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
+declare const process: { env: { backend_Url: string } };
+
 
 @Injectable({
   providedIn: 'root',
 })
 export class UserService {
-  private apiUrl = "http://localhost:3005"
+  private apiUrl = `${process.env.backend_Url}`
   private http = inject(HttpClient)
 
   addTocart(productId:number,quantity:number){
