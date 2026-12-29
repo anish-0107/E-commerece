@@ -16,7 +16,7 @@ import { globalLimiter } from "./middleware/rateLimite";
 
 const app = express()
 app.use(cors({
-    origin: 'http://localhost:4200',
+    origin: process.env.Frontend_Url,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
 }))
