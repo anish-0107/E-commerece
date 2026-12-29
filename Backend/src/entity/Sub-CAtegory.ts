@@ -10,9 +10,11 @@ export class SubCategory{
     @Column({unique:true})
     name:string
 
-    @ManyToOne(()=> Category, (category)=>category.subCategory)
+    @ManyToOne(()=> Category, (category)=>category.subCategory, {
+        nullable: false,
+    })
     category:Category
 
     @OneToMany(()=>Product,(prod)=>prod.category)
-    product:Product
+    product:Product[]
 }

@@ -25,13 +25,13 @@ export class User{
     isLocked:boolean
 
     @OneToMany(()=>Order, (order)=>order.user)
-    order:Order
+    order:Order[]
 
     @OneToMany(()=> CartItem, (cart)=>cart.user)
-    cartItem:CartItem
+    cartItem:CartItem[]
 
     @Column({nullable:true})
-    resetCode:String
+    resetCode:string
 
     @Column({nullable:true})
     codeExpiresOn:Date
