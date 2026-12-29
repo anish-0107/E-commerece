@@ -7,6 +7,37 @@
   color: #ffffff;
 }
 
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  padding: 10px 16px;
+  border: 1px solid #55418a;
+  border-radius: 6px;
+  background: #171322;
+  color: #e7ddff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.btn-secondary:hover {
+  background: #28203a;
+  border-color: #a78bfa;
+  transform: translateX(-2px);
+}
+
+.btn-secondary:focus-visible {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+.btn-secondary:active {
+  transform: translateX(0);
+}
+
 /* --- HEADER SECTION --- */
 .details-header {
   display: flex;

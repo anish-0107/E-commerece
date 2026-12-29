@@ -12,7 +12,9 @@ export class Category{
     @Column()
     name:string
 
-    @ManyToOne(()=> ProductType, (type)=>type.categories)
+    @ManyToOne(()=> ProductType, (type)=>type.categories, {
+        nullable: false,
+    })
     type:ProductType
 
     @OneToMany(()=>SubCategory, (sub)=>sub.category)

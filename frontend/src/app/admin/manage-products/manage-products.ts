@@ -7,6 +7,8 @@ import { ProductCard } from "../../shared/product-card/product-card";
 import { Sidebar } from "../../shared/sidebar/sidebar";
 import { SharedService } from '../../shared/shared-service';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { AuthService } from '../../Auth/auth-service';
+import { User } from '../../models/user-model';
 
 @Component({
   selector: 'app-manage-products',
@@ -19,6 +21,8 @@ export class ManageProducts implements OnInit {
   // Logic States
   allProducts: product[] = [];
   allCate: SubCategory[] = [];
+  alloutofStockProducts: product[] = [];
+  allSellers: Pick<User, 'id' | 'name' | 'email'>[] = [];
   totalCount = 0;
   currentPage = 1;
   pageSize = 8; // Kept at 5 to match your Products logic
@@ -42,6 +46,8 @@ export class ManageProducts implements OnInit {
   private shareServ = inject(SharedService);
   private fb = inject(FormBuilder);
   private cdr = inject(ChangeDetectorRef);
+  private authService = inject(AuthService);
+  userdata: User | null = null;
 
   constructor() {
     this.addProductForm = this.fb.group({
@@ -49,7 +55,8 @@ export class ManageProducts implements OnInit {
       description: ['', [Validators.required, Validators.maxLength(100)]],
       price: ['', [Validators.required, Validators.min(1)]],
       Stockquantity: ['', [Validators.required]],
-      subcategoryId: ['', [Validators.required]]
+      subcategoryId: ['', [Validators.required]],
+      sellerId: ['', [Validators.required]]
     });
 
     this.UpdateProductForm = this.fb.group({
@@ -57,13 +64,22 @@ export class ManageProducts implements OnInit {
       description: ['', [Validators.required, Validators.maxLength(100)]],
       price: ['', [Validators.required, Validators.min(1)]],
       Stockquantity: ['', [Validators.required]],
-      subcategoryId: ['', [Validators.required]]
+      subcategoryId: ['', [Validators.required]],
+      sellerId: ['', [Validators.required]]
+
     });
   }
 
   ngOnInit(): void {
+    this.authService.currentUser$.subscribe(user => {
+      this.userdata = user;
+      console.log("Current User Data:", this.userdata);
+    })
+
     this.getAllcategories();
+  this.getAllseller();
     this.loadProducts(); // Initial Load
+
 
     // Listen to Search Control changes
     this.searchControl.valueChanges.pipe(
@@ -81,17 +97,17 @@ export class ManageProducts implements OnInit {
    */
   loadProducts() {
     // Construct the final object
-  // If searchControl is empty, we explicitly set query to an empty string
-  const filters = {
-    ...this.currentFilters,
-    query: this.searchControl.value || '' 
-  };
+    // If searchControl is empty, we explicitly set query to an empty string
+    const filters = {
+      ...this.currentFilters,
+      query: this.searchControl.value || ''
+    };
 
-  // CLEAN UP: If the query is empty, you might want to delete the key 
-  // so the backend doesn't try to filter by an empty string
-  if (!filters.query) {
-    delete filters.query;
-  }
+    // CLEAN UP: If the query is empty, you might want to delete the key 
+    // so the backend doesn't try to filter by an empty string
+    if (!filters.query) {
+      delete filters.query;
+    }
 
     this.shareServ.getSearchedProducts(this.currentPage, this.pageSize, filters).subscribe({
       next: (res: any) => {
@@ -108,8 +124,8 @@ export class ManageProducts implements OnInit {
   onSideBarFilter(filterData: any) {
     this.currentFilters = filterData;
     if (filterData.query !== undefined) {
-    this.searchControl.setValue(filterData.query, { emitEvent: false });
-  }
+      this.searchControl.setValue(filterData.query, { emitEvent: false });
+    }
 
     this.currentPage = 1;
     this.loadProducts();
@@ -132,6 +148,7 @@ export class ManageProducts implements OnInit {
       formData.append('price', this.addProductForm.value.price);
       formData.append('Stockquantity', this.addProductForm.value.Stockquantity);
       formData.append('subcategoryId', this.addProductForm.value.subcategoryId);
+      formData.append('sellerId', this.addProductForm.value.sellerId);
 
       this.admservice.addProduct(formData).subscribe({
         next: () => {
@@ -174,7 +191,8 @@ export class ManageProducts implements OnInit {
       description: prod.description,
       price: prod.price,
       Stockquantity: prod.Stockquantity,
-      subcategoryId: prod.category?.id // Note: using category.id based on common entity structures
+      subcategoryId: prod.category?.id, // Note: using category.id based on common entity structures
+      sellerId:prod.sellerId
     });
   }
 
@@ -194,6 +212,23 @@ export class ManageProducts implements OnInit {
     });
   }
 
+  getOutOfStockItems(){
+    this.admservice.getOutofStockItems().subscribe({
+      next:(data:any)=>{
+        this.alloutofStockProducts = data;
+        console.log(this.alloutofStockProducts,"this is out of stock items");
+        this.cdr.detectChanges()
+      }
+    })
+  }
+
+  getAllseller() {
+    this.admservice.getAllseller().subscribe({
+      next: (data: any) => {
+        this.allSellers = data;
+      }
+    });
+  } 
   cancelEdit() {
     this.editForm = false;
     this.selectProduct = null;

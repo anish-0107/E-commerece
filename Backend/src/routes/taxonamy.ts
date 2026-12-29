@@ -8,9 +8,10 @@ taxonamyRoutes.post("/addType",authorise(['admin']),addType)
 taxonamyRoutes.post("/addCategory",authorise(['admin']), addCategory)
 taxonamyRoutes.post("/addSubCate",authorise(['admin']), addSubcategory)
 taxonamyRoutes.delete('/delete/:id',authorise(['admin']),removeType)
-taxonamyRoutes.get('/allTypes',authorise(['admin']), getAllType)
-taxonamyRoutes.get('/allCategories',authorise(['admin']), getAllCategories)
-taxonamyRoutes.get('/allSubCate',authorise(['admin']), getAllSubCate)
+taxonamyRoutes.get('/allTypes',authorise(['admin', 'seller']), getAllType)
+taxonamyRoutes.get('/allCategories',authorise(['admin', 'seller']), getAllCategories)
+taxonamyRoutes.get('/allSubCate',authorise(['admin', 'seller']), getAllSubCate)
+
 
 
 export default taxonamyRoutes;

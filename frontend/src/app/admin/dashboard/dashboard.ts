@@ -1,33 +1,88 @@
 import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { Adminservice } from '../adminservice';
-import { Order } from '../../models/cart-order';
+import Chart from 'chart.js/auto';
+import { FormsModule } from '@angular/forms';
 import { DatePipe, UpperCasePipe } from '@angular/common';
-import { RouterLink } from "@angular/router";
-
+import { Order } from '../../models/cart-order';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [DatePipe, UpperCasePipe],
+  imports: [FormsModule, DatePipe, UpperCasePipe],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.css',
 })
 export class Dashboard implements OnInit {
-  ngOnInit(): void {
-    this.allorders()
-  }
 
   private admserv = inject(Adminservice)
-  orders: Order[] = []
   private cdr = inject(ChangeDetectorRef)
+
+  ngOnInit() {
+    this.getAllSales()
+    this.allorders()
+    this.createSalesChart();
+
+  }
+
+
+  salesChart: any;
+  targetSales: number = 100000;
+  totalsales: number = 0;
+  totalorders: number = 0;
+  orders: Order[] = [];
 
   allorders() {
     this.admserv.getAllOrders().subscribe({
       next: (data: any) => {
-        // console.log(data);
-        this.orders = data.data
-        console.log(this.orders);
+        this.orders = data.data;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  getAllSales() {
+    this.admserv.getAllsalesData().subscribe({
+      next: (data: any) => {
+        this.totalsales = Number(data.result.totalsales);
+        this.totalorders = Number(data.result.totalorders);
+        console.log("data", data.result.totalsales);
+
         this.cdr.detectChanges()
+
       }
     })
   }
+
+  createSalesChart() {
+
+    if (this.salesChart) {
+      this.salesChart.destroy();
+    }
+
+    this.salesChart = new Chart('salesChart', {
+      type: 'pie',
+      data: {
+        labels: ['Completed', 'Remaining'],
+        datasets: [{
+          data: [
+            this.totalsales,
+            Math.max(this.targetSales - this.totalsales, 0)
+          ],
+          backgroundColor: [
+            '#4CAF50',
+            '#E0E0E0'
+          ]
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          title: {
+            display: true,
+            text: `Sales Progress (${this.totalsales}/${this.targetSales})`
+          }
+        }
+      }
+    });
+  }
+
 }

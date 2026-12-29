@@ -1,12 +1,14 @@
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { UserService } from '../user-service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
+declare const process: { env: { backend_Url: string } };
 import { Product } from '../../models/taxonomy-model';
 import { product } from '../../models/product-model';
 
 @Component({
   selector: 'app-product-detils',
-  imports: [],
+  imports: [RouterLink],
+
   templateUrl: './product-detils.html',
   styleUrl: './product-detils.css',
 })
@@ -43,7 +45,7 @@ export class ProductDetils {
     })
   }
     getImageUrl(prod: product) {
-    return `http://localhost:3005${prod.imagePath}`
+    return `${process.env.backend_Url}${prod.imagePath}`
   }
 
  addToCart() {
@@ -88,4 +90,9 @@ triggerMessage(msg: string, type: 'success' | 'error' = 'success') {
     this.showMessage = false;
   }, 3000);
 }
+
+cancel(){
+  this.prodDetails
+}
+
 }

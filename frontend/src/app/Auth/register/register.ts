@@ -26,6 +26,8 @@ export class Register {
       name: ['', [Validators.required, Validators.minLength(3)]],
       email: ['', [Validators.required, Validators.minLength(3), Validators.email]],
       passowrd: ['', [Validators.required, Validators.minLength(3)]],
+      role:['', [Validators.required]]
+
     })
   }
 

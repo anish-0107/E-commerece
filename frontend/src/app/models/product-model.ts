@@ -8,6 +8,7 @@ export interface product{
     Stockquantity:number;
     imagePath:string;
     category?:SubCategory
+    sellerId:number
 }
 
 export interface FilterState {

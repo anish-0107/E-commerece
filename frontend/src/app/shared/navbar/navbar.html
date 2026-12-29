@@ -10,9 +10,11 @@
 
     @if(currentUserData.role === 'admin'){
     <div class="nav-links">
+      <a routerLink="/admin/dashboard" routerLinkActive="active">Dashboard</a>
       <a routerLink="/admin/products" routerLinkActive="active">Products</a>
       <a routerLink="/admin/addtype" routerLinkActive="active">Categories</a>
-      <a routerLink="/admin/dashboard" routerLinkActive="active">Orders</a>
+      <a routerLink="/admin/orders" routerLinkActive="active">Orders</a>
+
       <a routerLink="/admin/user" routerLinkActive="active">Users</a>
       <button class="admin-logout-btn" (click)="logout()">Logout</button>
     </div>
@@ -25,7 +27,15 @@
       <a routerLink="/auth/profile">profile</a>
     </div>
     }
-    } @else {
+    @else if(currentUserData.role === "seller"){
+    <div class="nav-links">
+      <a routerLink="/seller/">Products</a>
+      <a routerLink="/seller/addProd">Add Product</a>
+      <a routerLink="/seller/orders">Orders</a>
+      <a routerLink="/auth/profile">profile</a>
+    </div>
+    }
+      @else {
     <div class="nav-actions">
       <div class="nav-links">
         <a routerLink="/user/main">Products</a>
@@ -34,6 +44,6 @@
       </div>
     </div>
     }
-
+  }
   </div>
 </nav>

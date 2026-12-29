@@ -10,7 +10,7 @@ import nodemailer from 'nodemailer';
 const userRepo = AppDatasorce.getRepository(User)
 
 export const register = catchAsync(async (req: Request, res: Response) => {
-    const { name, email, passowrd } = req.body
+    const { name, email, passowrd,role} = req.body
 
     const user = await userRepo.findOne({ where: { email: email } })
 
@@ -23,7 +23,7 @@ export const register = catchAsync(async (req: Request, res: Response) => {
     const userData = await userRepo.create({
         name,
         email,
-        role: 'user',
+        role:role,
         passowrd: hashpass
     })
 
@@ -52,7 +52,7 @@ export const login = catchAsync(async (req: Request, res: Response) => {
 
     const user = await userRepo.findOne({
         where: { email },
-        select: ["id", "passowrd", "role", "isLocked"]
+        select: { id: true, passowrd: true, role: true, isLocked: true }
     })
 
     if (!user) {
@@ -91,9 +91,8 @@ export const login = catchAsync(async (req: Request, res: Response) => {
     })
 
     const report = getSessionsForUser(1);
-    const report2 = getSessionsForUser(2)
+    console.log((report));
 
-    console.log((report), (report2));
 
     res.json({
         message: "login sucessfully",
@@ -212,7 +211,7 @@ export const getProfile = catchAsync(async (req: Request, res: Response) => {
 
     const user = await userRepo.findOne({
         where: { id: userId },
-        select: ["id", "name", "email", "role"]
+        select: { id: true, name: true, email: true, role: true }
     });
 
     if (!user) {

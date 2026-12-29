@@ -8,7 +8,7 @@
     @for (item of cartItems; track item.id) {
       <div class="cart-item">
         <div class="item-image">
-          <img [src]="'http://localhost:3005' + item.product.imagePath" alt="product">
+          <img [src]="backendUrl + item.product.imagePath" alt="product">
         </div>
 
         <div class="item-details">

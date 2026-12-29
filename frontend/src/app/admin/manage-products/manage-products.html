@@ -10,6 +10,8 @@
       <button class="btn-primary" (click)="showAddForm()">+ New Product</button>
     </div>
 
+       <button (click)="getOutOfStockItems()">Out of stock</button>
+
     <hr class="separator">
 
     <app-product-card [products]="allProducts" (delete)="deleteProduct($event)" (edit)="editProduct($event)">
@@ -55,6 +57,18 @@
           </select>
         </div>
 
+        @if(userdata?.role === 'admin') {
+          <div class="form-group">
+            <label for="editSellerId">Assign Seller</label>
+            <select id="editSellerId" formControlName="sellerId">
+              <option value="" disabled>Select a seller</option>
+              @for(seller of allSellers; track seller.id) {
+                <option [value]="seller.id">{{ seller.name }}</option>
+              }
+            </select>
+          </div>
+        }
+
         <div class="form-group">
           <label for="editImage">Update Image (Optional)</label>
           <input type="file" id="editImage" (change)="onFileSelected($event)" accept="image/*" class="file-input">
@@ -87,7 +101,17 @@
           <input type="text" id="name" formControlName="name" placeholder="e.g. iPhone 15 Pro"
             [class.invalid]="addProductForm.get('name')?.invalid && addProductForm.get('name')?.touched">
         </div>
-
+        @if(userdata?.role === 'admin') {
+          <div class="form-group-add">
+            <label for="sellerId">Assign Seller</label>
+            <select id="sellerId" formControlName="sellerId">
+              <option value="" disabled>Select a seller</option>
+              @for(seller of allSellers; track seller.id) {
+                <option [value]="seller.id">{{ seller.name }}</option>
+              }
+            </select>
+          </div>
+        }
         <div class="form-group-add">
           <label for="price">Price ($)</label>
           <input type="number" id="price" formControlName="price" placeholder="999.99"
@@ -128,7 +152,7 @@
             {{ addProductForm.get('description')?.value?.length || 0 }} / 100
           </small>
         </div>
-
+       
         <div class="form-actions">
           <button type="submit" [disabled]="addProductForm.invalid" class="btn-add">
             Add Product
