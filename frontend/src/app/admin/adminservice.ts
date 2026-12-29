@@ -2,13 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { type } from '../models/taxonomy-model';
 import { product } from '../models/product-model';
-import { Observable, tap } from 'rxjs';
+declare const process: { env: { backend_Url: string } };
+
 
 @Injectable({
   providedIn: 'root',
 })
 export class Adminservice {
-  private apiurl = 'http://localhost:3005'
+  private apiurl = process.env.backend_Url
 
   constructor(private http: HttpClient) { }
 

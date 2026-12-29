@@ -3,6 +3,7 @@ import { product } from '../../models/product-model';
 import { AuthService } from '../../Auth/auth-service';
 import { RouterLink } from "@angular/router";
 import { MessageService } from 'primeng/api';
+declare const process: { env: { backend_Url: string } };
 
 @Component({
   selector: 'app-product-card',
@@ -35,7 +36,7 @@ export class ProductCard implements OnInit {
   @Output() addCart = new EventEmitter<product>()
 
   getImageUrl(prod: product) {
-    return `http://localhost:3005${prod.imagePath}`
+    return `${process.env.backend_Url}${prod.imagePath}`
   }
 
   public authServ = inject(AuthService)
