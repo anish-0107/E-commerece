@@ -4,6 +4,8 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { RouterLink } from "@angular/router";
 import { debounceTime, Subject } from 'rxjs';
 import { SharedService } from '../../shared/shared-service';
+declare const process: { env: { backend_Url: string } };
+
 
 @Component({
   selector: 'app-cart',
@@ -15,7 +17,7 @@ export class Cart implements OnInit {
   cartItems: any[] = [];
 
   private qtyUpdate$ = new Subject<{ id: number, change: number }>();
-
+  readonly backendUrl = process.env.backend_Url;
   ngOnInit(): void {
     this.getCart()
     this.cartTotal()
